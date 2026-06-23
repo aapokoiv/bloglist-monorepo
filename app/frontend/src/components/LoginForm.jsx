@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useField } from '../hooks/index.js'
 import { useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
 import { Button, colors, Input } from './sharedStyles.js'
@@ -24,17 +24,16 @@ const FormGroup = styled.div`
 `
 
 const LoginForm = () => {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const username = useField('username')
+  const password = useField('password')
   const navigate = useNavigate()
   const { login } = useUserActions()
 
   const handleLogin = async (event) => {
     event.preventDefault()
+    const credentials = { username: username.value, password: password.value }
     try {
-      await login({ username, password })
-      setUsername('')
-      setPassword('')
+      await login(credentials)
       navigate('/')
     } catch {
       return
@@ -46,13 +45,13 @@ const LoginForm = () => {
       <FormGroup>
         <label>
           username
-          <Input type="text" value={username} onChange={({ target }) => setUsername(target.value)} />
+          <Input {...username} />
         </label>
       </FormGroup>
       <FormGroup>
         <label>
           password
-          <Input type="password" value={password} onChange={({ target }) => setPassword(target.value)} />
+          <Input {...password} />
         </label>
       </FormGroup>
       <Button type="submit">login</Button>

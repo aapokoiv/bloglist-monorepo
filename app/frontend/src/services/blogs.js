@@ -1,11 +1,6 @@
 import axios from 'axios'
 const baseUrl = '/api/blogs'
-
-let token = null
-
-const setToken = (newToken) => {
-  token = `Bearer ${newToken}`
-}
+import { token } from './users.js'
 
 const getAll = () => {
   const req = axios.get(baseUrl)
@@ -36,4 +31,4 @@ const remove = async (id) => {
   return req.data
 }
 
-export default { getAll, createNew, update, remove, setToken }
+export default { getAll, createNew, update, remove }

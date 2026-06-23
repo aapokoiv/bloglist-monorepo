@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
 import { Button, colors, Input } from './sharedStyles.js'
 import { useBlogActions } from '../store.js'
+import { useField } from '../hooks/index.js'
 
 const PageSection = styled.div`
   background: ${colors.aliceBlue};
@@ -27,18 +27,18 @@ const FormGroup = styled.div`
 `
 
 const NewBlogForm = () => {
-  const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
-  const [url, setUrl] = useState('')
   const { addBlog } = useBlogActions()
   const navigate = useNavigate()
+  const title = useField('title')
+  const author = useField('author')
+  const url = useField('url')
 
   const handleAdd = async (event) => {
     event.preventDefault()
     const newBlog = {
-      title: title,
-      author: author,
-      url: url,
+      title: title.value,
+      author: author.value,
+      url: url.value,
     }
 
     try {
@@ -47,9 +47,6 @@ const NewBlogForm = () => {
       return
     }
     navigate('/')
-    setTitle('')
-    setAuthor('')
-    setUrl('')
   }
 
   return (
@@ -59,19 +56,19 @@ const NewBlogForm = () => {
         <FormGroup>
           <label>
             title:
-            <Input type="text" value={title} onChange={({ target }) => setTitle(target.value)} />
+            <Input {...title} />
           </label>
         </FormGroup>
         <FormGroup>
           <label>
             author:
-            <Input type="text" value={author} onChange={({ target }) => setAuthor(target.value)} />
+            <Input {...author} />
           </label>
         </FormGroup>
         <FormGroup>
           <label>
             url:
-            <Input type="text" value={url} onChange={({ target }) => setUrl(target.value)} />
+            <Input {...url} />
           </label>
         </FormGroup>
         <Button type="submit">create</Button>

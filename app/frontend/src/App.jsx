@@ -6,6 +6,8 @@ import LoginForm from './components/LoginForm.jsx'
 import NewBlogForm from './components/NewBlogForm.jsx'
 import Notification from './components/Notification.jsx'
 import BlogList from './components/BlogList.jsx'
+import Users from './components/Users.jsx'
+import User from './components/User.jsx'
 import { Button, colors } from './components/sharedStyles.js'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useBlogActions, useUser, useUserActions } from './store.js'
@@ -63,6 +65,7 @@ const App = () => {
         <NavLink to="/">blogs</NavLink>
         {user && <NavLink to="/create">new blog</NavLink>}
         {!user && <NavLink to="/login">login</NavLink>}
+        <NavLink to="/users">users</NavLink>
         {user && <Button onClick={() => handleLogout()}>logout</Button>}
       </NavBar>
       <Notification />
@@ -73,6 +76,8 @@ const App = () => {
           <Route path="/login" element={<LoginForm />} />
           <Route path="create" element={<NewBlogForm />} />
           <Route path="blogs/:id" element={<Blog />} />
+          <Route path="users" element={<Users />} />
+          <Route path="users/:id" element={<User />} />
           <Route path="*" element={<h2>404 - Page not found</h2>} />
         </Routes>
       </ErrorBoundary>

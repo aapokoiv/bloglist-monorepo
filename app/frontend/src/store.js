@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import loginService from './services/login.js'
 import blogService from './services/blogs.js'
+import persistentUserService from './services/persistentUser.js'
+import userService from './services/users.js'
 
 let notificationTimer
 
@@ -32,9 +34,10 @@ export const useAuthStore = create((set) => ({
     login: async (credentials) => {
       try {
         const user = await loginService.login(credentials)
-        window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
+        console.log(`got user ${user}`)
+        persistentUserService.saveUser(user)
         set({ user: user })
-        blogService.setToken(user.token)
+        userService.setToken(user.token)
         useNotificationStore.getState().actions.setNotification({
           message: 'Logged in successfully',
           type: 'success',
@@ -48,15 +51,14 @@ export const useAuthStore = create((set) => ({
       }
     },
     logout: () => {
-      window.localStorage.removeItem('loggedBlogAppUser')
+      persistentUserService.removeUser()
       set({ user: null })
     },
     initializeUser: () => {
-      const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser')
-      if (loggedUserJSON) {
-        const loggedUser = JSON.parse(loggedUserJSON)
+      const loggedUser = persistentUserService.getUser()
+      if (loggedUser) {
         set({ user: loggedUser })
-        blogService.setToken(loggedUser.token)
+        userService.setToken(loggedUser.token)
       }
     },
   },
